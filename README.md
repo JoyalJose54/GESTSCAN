@@ -19,6 +19,18 @@ GESTSCAN is a gesture-based medical imaging system that enables surgeons to cont
 - **Version Control:** Git & GitHub
 
 ## 📁 Project Structure
+    GESTSCAN/
+├── images/ # Screenshots of the application
+├── video/ # Demo video
+│ └── demo.mp4
+├── project/
+│ ├── app.py # Main Flask application
+│ ├── templates/ # HTML templates
+│ ├── patients/ # Sample patient image data
+│ └── hand_landmarker.task
+├── README.md
+└── .gitattributes
+
 ## 🖼 Screenshots
 Screenshots of the application and gesture detection are available in the `/images` folder.
 
