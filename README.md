@@ -1,2 +1,28 @@
 # GESTSCAN
-A gesture-based medical imaging system that allows surgeons to control MRI scans via hand movements, maintaining a sterile environment and preventing cross-infection during surgery.
+
+## 📌 Overview
+GESTSCAN is a gesture-based medical imaging system that enables surgeons to control MRI scan images using hand gestures. The system allows touchless interaction with medical images, helping to maintain a sterile surgical environment and reduce the risk of cross-infection during procedures.
+
+## 🚀 Features
+- Touchless MRI image navigation
+- Hand gesture recognition using webcam
+- Next and previous image control using gestures
+- Real-time hand tracking
+- Web-based interface for medical image viewing
+
+## 🛠 Tech Stack
+- **Programming Language:** Python
+- **Backend Framework:** Flask
+- **Computer Vision:** OpenCV
+- **Hand Tracking:** MediaPipe
+- **Frontend:** HTML, CSS (Flask Templates)
+- **Version Control:** Git & GitHub
+
+## 📁 Project Structure
+##🖼 Screenshots
+
+Screenshots of the application and gesture detection results are available in the /images folder.
+
+##🎥 Demo Video
+
+A working demonstration video of the project is available in the /video/GESTSCAN.mp4 file.
