@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroScan | Physician Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans">
+    <nav class="bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="bg-blue-600 p-2 rounded-lg text-white">
+                <i class="fas fa-brain fa-lg"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tight text-slate-800">GestScan <span class="text-blue-600 text-sm font-normal"></span></span>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-slate-500 text-sm"><i class="far fa-calendar mr-1"></i> Jan 2026</span>
+            <div class="h-8 w-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fas fa-user-md"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-8">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-slate-900">Patient Directory</h1>
+            <p class="text-slate-500">Select a patient to review diagnostics and imaging.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for name, data in patients.items() %}
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden group">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-blue-50 text-blue-600 h-12 w-12 rounded-full flex items-center justify-center font-bold text-lg">
+                            {{ name[0] }}
+                        </div>
+                        <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-medium uppercase tracking-wider">
+                            ID: {{ data.folder_id }}
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-1">{{ name }}</h3>
+                    <p class="text-sm text-slate-500 mb-4 flex items-center gap-2">
+                        <span class="font-semibold">{{ data.age }} Yrs</span> • <span>{{ data.blood_type }}</span>
+                    </p>
+                    <div class="space-y-2 mb-6 text-sm">
+                        <div class="flex justify-between border-b border-slate-50 pb-1">
+                            <span class="text-slate-400 font-medium">Condition</span>
+                            <span class="text-slate-700">{{ data.condition }}</span>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('profile', patient_id=name) }}" 
+                       class="block w-full text-center bg-slate-900 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition-colors">
+                        View Clinical Record
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

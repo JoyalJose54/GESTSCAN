@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MRI Gesture Viewer | {{ name }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .scan-container {
+            height: calc(100vh - 160px);
+            background: #000;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #111 25%, #222 50%, #111 75%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    </style>
+</head>
+<body class="bg-black text-white overflow-hidden">
+    <div class="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-50 bg-gradient-to-b from-black/80 to-transparent">
+        <div class="flex items-center gap-4">
+            <a href="{{ url_for('dashboard') }}" class="h-10 w-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition">
+                <i class="fas fa-times"></i>
+            </a>
+            <div>
+                <h2 class="text-lg font-bold">{{ name }}</h2>
+                <div class="flex items-center gap-2 text-xs text-blue-400">
+                    <span class="h-2 w-2 bg-green-500 rounded-full animate-pulse"></span>
+                    GESTURE SYSTEM ACTIVE
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex gap-4">
+            <div class="bg-white/10 backdrop-blur px-4 py-2 rounded-lg text-sm border border-white/10">
+                <i class="fas fa-hand-paper mr-2 text-yellow-500"></i> Zoom: Pinch In/Out
+            </div>
+            <div class="bg-white/10 backdrop-blur px-4 py-2 rounded-lg text-sm border border-white/10">
+                <i class="fas fa-arrows-left-right mr-2 text-blue-500"></i> Swipe: Hand to Edge
+            </div>
+        </div>
+    </div>
+
+    <div class="scan-container flex items-center justify-center relative">
+        <img src="{{ url_for('video_feed') }}" class="max-h-full max-w-full object-contain shadow-[0_0_100px_rgba(37,99,235,0.2)]">
+        
+        <div id="loader" class="absolute inset-0 flex items-center justify-center bg-black z-10 hidden">
+             <div class="text-center">
+                 <i class="fas fa-circle-notch fa-spin text-4xl text-blue-600 mb-4"></i>
+                 <p class="text-slate-400 tracking-widest text-xs uppercase">Initializing Imaging Data...</p>
+             </div>
+        </div>
+    </div>
+    
+
+    <div class="absolute bottom-0 w-full p-8 flex justify-center bg-gradient-to-t from-black to-transparent">
+        <div class="flex items-center gap-8 bg-zinc-900/80 backdrop-blur-md px-10 py-4 rounded-full border border-white/10">
+            <div class="text-center">
+                <span class="block text-[10px] text-slate-500 uppercase font-bold tracking-widest">Resolution</span>
+                <span class="text-sm font-mono text-slate-300">1280x720</span>
+            </div>
+            <div class="h-8 w-[1px] bg-white/10"></div>
+            <div class="text-center">
+                <span class="block text-[10px] text-slate-500 uppercase font-bold tracking-widest">Protocol</span>
+                <span class="text-sm font-mono text-slate-300">T2-Weighted MRI</span>
+            </div>
+            <div class="h-8 w-[1px] bg-white/10"></div>
+            <div class="text-center">
+                <span class="block text-[10px] text-slate-500 uppercase font-bold tracking-widest">System</span>
+                <span class="text-sm font-mono text-blue-400">AI-GESTURE v2</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple trick to ensure image is loaded
+        const img = document.querySelector('img');
+        if (!img.complete) {
+            document.getElementById('loader').classList.remove('hidden');
+            img.onload = () => document.getElementById('loader').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
