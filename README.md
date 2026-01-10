@@ -22,7 +22,7 @@ GESTSCAN is a gesture-based medical imaging system that enables surgeons to cont
     GESTSCAN/
 ├── images/ # Screenshots of the application
 ├── video/ # Demo video
-│ └── demo.mp4
+│ └── GESTSCAN WORKING.mp4
 ├── project/
 │ ├── app.py # Main Flask application
 │ ├── templates/ # HTML templates
@@ -35,6 +35,6 @@ GESTSCAN is a gesture-based medical imaging system that enables surgeons to cont
 Screenshots of the application and gesture detection are available in the `/images` folder.
 
 ## 🎥 Demo Video
-A working demonstration video of the project is available in the `/video/demo.mp4` file.
+A working demonstration video of the project is available in the `/video/GESTSCAN WORKING.mp4` file.
 
 
