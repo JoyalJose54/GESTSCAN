@@ -37,13 +37,17 @@ Screenshots of the application and gesture detection are available in the `/imag
 ## 🎥 Demo Video
 A working demonstration video of the project is available in the `/video/GESTSCAN WORKING.mp4` file.
 
-##🌐 Hosted Website
-This project is not hosted online.
+## 🌐 Hosted Website
+
+This project is not hosted online.  
 The complete implementation, screenshots, and demo video are available in this GitHub repository.
 
-##👨‍👩‍👧 Team Details
-Joyal Jose J– Backend Development & Gesture Recognition
-Aswin S – Frontend Development
-Abhinav C– Documentation & Testing
+---
+
+## 👨‍👩‍👧 Team Details
+
+- **Joyal Jose J** – Backend Development & Gesture Recognition  
+- **Aswin S** – Frontend Development  
+- **Abhinav C** – Documentation & Testing
 
 
