@@ -19,10 +19,10 @@ GESTSCAN is a gesture-based medical imaging system that enables surgeons to cont
 - **Version Control:** Git & GitHub
 
 ## 📁 Project Structure
-##🖼 Screenshots
+## 🖼 Screenshots
+Screenshots of the application and gesture detection are available in the `/images` folder.
 
-Screenshots of the application and gesture detection results are available in the /images folder.
+## 🎥 Demo Video
+A working demonstration video of the project is available in the `/video/demo.mp4` file.
 
-##🎥 Demo Video
 
-A working demonstration video of the project is available in the /video/GESTSCAN.mp4 file.
