@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ p.name }} | Patient Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50">
+    <div class="max-w-4xl mx-auto py-12 px-6">
+        <a href="{{ url_for('dashboard') }}" class="text-blue-600 hover:text-blue-800 font-medium mb-6 inline-block">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+        </a>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="bg-slate-900 px-8 py-10 text-white">
+                <div class="flex items-center gap-6">
+                    <div class="h-24 w-24 bg-white/10 rounded-2xl flex items-center justify-center text-4xl border border-white/20">
+                        <i class="fas fa-user-injured"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-4xl font-bold">{{ p.name }}</h1>
+                        <p class="text-slate-400 mt-1">Patient Profile #{{ pid }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase text-slate-400 tracking-widest mb-2">Primary Diagnosis</h4>
+                        <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded-r-lg">
+                            <p class="text-red-700 font-bold text-lg">{{ p.condition }}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase text-slate-400 tracking-widest mb-2">History & Allergies</h4>
+                        <p class="text-slate-700 leading-relaxed">{{ p.history }}</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                        <h4 class="text-xs font-bold uppercase text-slate-400 tracking-widest mb-4">Vital Specs</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><p class="text-xs text-slate-400">Age</p><p class="font-bold">{{ p.age }}</p></div>
+                            <div><p class="text-xs text-slate-400">Blood Type</p><p class="font-bold text-red-600">{{ p.blood_type }}</p></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase text-slate-400 tracking-widest mb-2">Reported Symptoms</h4>
+                        <p class="text-slate-700">{{ p.symptoms }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-8 py-6 bg-slate-50 border-t border-slate-100">
+                <a href="{{ url_for('view_patient', patient_id=pid) }}" 
+                   class="flex items-center justify-center gap-3 w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-[1.01]">
+                    <i class="fas fa-microscope"></i> Launch Gesture MRI Viewer
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
