@@ -117,4 +117,4 @@ GESTSCAN/
 
 ---
 
-*Developed for the RSET Project.*
+*Developed for the TOC H HACKATHON.*
