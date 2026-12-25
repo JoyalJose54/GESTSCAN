@@ -80,7 +80,7 @@ To add scans, put images in `patients/<name>/` and add the patient to the dictio
 
 - Patients are defined in `app.py`; there is no database.
 - Works for one hand and one viewer at a time, because the zoom and image position are shared.
-- There is no login, and the server runs in Flask debug mode on all network interfaces. Run it only on a trusted computer and network, and never with real patient data.
+- There is no login. The viewer opens only on the computer that runs it, and other devices on the network can't reach it. Don't use it with real patient data.
 
 ## Project structure
 

@@ -187,4 +187,5 @@ def video_feed():
     return Response(generate_frames(), mimetype='multipart/x-mixed-replace; boundary=frame')
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # Only this computer can open the viewer. There is no login, so don't change the host to 0.0.0.0.
+    app.run(host='127.0.0.1', port=5000, debug=False, threaded=True)
