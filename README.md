@@ -1,120 +1,102 @@
 # GESTSCAN
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-2.0%2B-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3-blue?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-Web%20app-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-Gesture%20Recognition-00BFFF?style=for-the-badge&logo=mediapipe&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-Hand%20Landmarker-00BFFF?style=for-the-badge&logo=mediapipe&logoColor=white)
 
-> **Touchless Medical Image Navigation System**  
-> Navigate MRI and CT scans in sterile environments using intuitive hand gestures.
+**Browse and zoom medical scans with hand gestures, using only a webcam.**
 
----
+🏆 First Prize, GENHACK 1.0 (Toc H, January 2026)
 
-## 🏥 Overview
+## Overview
 
-**GESTSCAN** is a gesture-based medical imaging system designed for surgeons and medical professionals. In operating rooms, maintaining sterility is paramount. Touching keyboards or screens can lead to cross-contamination.
+In an operating room, touching a keyboard or mouse can break sterility. GESTSCAN lets a surgeon move through MRI and CT images and zoom into them without touching anything. MediaPipe tracks the hand from a normal webcam, and the app turns finger positions into commands.
 
-GESTSCAN solves this by enabling **touchless interaction** with medical images. Using a standard webcam and advanced computer vision, doctors can browse, zoom, and inspect MRI/CT scans using simple hand gestures, ensuring a safe and sterile environment.
+It is a hackathon prototype, not a certified medical device.
 
----
+## Features
 
-## ✨ Key Features
+- **Next and previous image** by pinching and moving the hand to the edge of the frame. The list wraps around at both ends.
+- **Smooth zoom up to 5x**, controlled by the distance between thumb and index finger. The view eases back to 1x when you let go.
+- **Accidental-swipe protection:** a 15-frame pause after each image change.
+- **Patient dashboard** with a profile page (details and history) for each patient.
+- **Scan viewer** that streams a 1280x720 picture with the camera feed shown in a corner.
+- **On-screen feedback:** edge lines and a status label show which gesture was recognised.
+- **"No Scans" message** when a patient has no image folder.
 
-- **👋 Touchless Navigation:** seamless image switching (Next/Previous) using hand swipes.
-- **🔍 Dynamic Zoom:** Intuitive pinch-to-zoom gesture for detailed inspection of scans.
-- **🖥️ Patient Dashboard:** Centralized view of patient profiles, medical history, and scan directories.
-- **⚡ Real-time Feedback:** Low-latency visual indicators and Picture-in-Picture (PiP) view.
-- **🏥 Sterile-Ready:** Reduces risk of cross-infection during procedures.
+## Gestures
 
----
-
-## 🖼️ Gallery & Demo
-
-### Screenshots
-Screenshots of the application and gesture detection are available in the [`images/`](images/) folder.
-
-### Demo Video
-A working demonstration of the project can be found in the [`video/`](video/) folder:  
-🎥 **[Watch Demo Video](video/GESTSCAN%20WORKING(1).mp4)**
-
----
-
-## 🛠️ Tech Stack
-
-- **Backend Framework:** [Flask](https://flask.palletsprojects.com/)
-- **Computer Vision:** [OpenCV](https://opencv.org/) & [MediaPipe](https://developers.google.com/mediapipe)
-- **Frontend:** HTML5, CSS3 (Jinja2 Templates)
-- **Language:** Python 3.x
-
----
-
-## 🚀 Installation & Setup
-
-1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/JoyalJose54/GESTSCAN.git
-   cd GESTSCAN
-   ```
-
-2. **Create a Virtual Environment** (Recommended)
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. **Install Dependencies**
-   ```bash
-   pip install flask opencv-python mediapipe numpy
-   ```
-
-4. **Prepare Assets**
-   - Ensure `hand_landmarker.task` is in the root directory.
-   - Add patient images to the `patients/` folder.
-
-5. **Run the Application**
-   ```bash
-   python app.py
-   ```
-   Access the dashboard at `http://127.0.0.1:5000`.
-
----
-
-## 🎮 Usage Guide / Gestures
-
-Ensure your hand is visible in the camera frame.
-
-| Action | Gesture | Visual Feedback |
+| Action | Gesture | Feedback |
 | :--- | :--- | :--- |
-| **Next Image** | Move index finger to **Right Edge** | Green Line Indicator |
-| **Previous Image** | Move index finger to **Left Edge** | Yellow Line Indicator |
-| **Zoom In** | **Pinch** Thumb & Index Finger apart | Status: **ZOOMING** (Cyan) |
-| **Reset Zoom** | Release pinch | Status: **NEUTRAL** |
+| Next image | Pinch, then move the index finger to the right edge | Line on the right |
+| Previous image | Pinch, then move the index finger to the left edge | Line on the left |
+| Zoom in | Spread thumb and index finger apart | Status shows zooming |
+| Reset zoom | Bring the fingers back together | Status shows neutral |
 
-> **Note:** This project is not hosted online and is designed to run locally for security and performance.
+Keep your hand inside the camera frame and use even lighting.
 
----
+## How it works
 
-## �‍👩‍👧 Team Details
+```mermaid
+flowchart LR
+    Cam[Webcam] --> CV[OpenCV frame] --> MP[MediaPipe Hand Landmarker]
+    MP --> G[Gesture logic: pinch, edge, spread]
+    G --> V[Scan with zoom and camera inset]
+    V --> S[MJPEG stream from Flask] --> B[Browser]
+```
 
-- **Joyal Jose J** – Backend Development & Gesture Recognition
-- **Aswin S** – Frontend Development
-- **Abhinav C** – Documentation & Testing
+| Route | Purpose |
+| :--- | :--- |
+| `/` | Patient dashboard |
+| `/profile/<id>` | Patient profile |
+| `/view/<id>` | Scan viewer |
+| `/video_feed` | Live video stream used by the viewer |
 
----
+## Demo
 
-## � Project Structure
+- Screenshots: [`images/`](images/)
+- Video: [watch the demo](video/GESTSCAN%20WORKING%20%281%29.mp4)
+- Presentation: [Gestscan.pdf](Gestscan.pdf)
+
+## Run it
+
+You need Python 3 and a webcam.
+
+```bash
+git clone https://github.com/JoyalJose54/GESTSCAN.git
+cd GESTSCAN
+python -m venv venv
+venv\Scripts\activate        # macOS/Linux: source venv/bin/activate
+pip install flask opencv-python mediapipe numpy
+python app.py
+```
+
+Open `http://127.0.0.1:5000`. Keep `hand_landmarker.task` next to `app.py`.
+
+To add scans, put images in `patients/<name>/` and add the patient to the dictionary in `app.py`.
+
+## Limitations
+
+- Patients are defined in `app.py`; there is no database.
+- Works for one hand and one viewer at a time, because the zoom and image position are shared.
+- There is no login, and the server runs in Flask debug mode on all network interfaces. Run it only on a trusted computer and network, and never with real patient data.
+
+## Project structure
 
 ```
 GESTSCAN/
-├── app.py                # Main Application Logic
-├── hand_landmarker.task  # MediaPipe Model
-├── patients/             # Patient Image Database
-├── templates/            # HTML Views
-├── images/               # Project Screenshots
-├── video/                # Demo Videos
-└── README.md             # Documentation
+├── app.py                # Flask app and gesture logic
+├── hand_landmarker.task  # MediaPipe hand model
+├── patients/             # Scan images, one folder per patient
+├── templates/            # Dashboard, profile and viewer pages
+├── images/               # Screenshots
+├── video/                # Demo video
+└── project/              # Earlier copy of the app
 ```
 
----
+## Team
 
-*Developed for the TOC H HACKATHON.*
+- **Joyal Jose J**: backend and gesture recognition
+- **Aswin S**: frontend
+- **Abhinav C**: documentation and testing
